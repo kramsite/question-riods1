@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>ODS 1 | Erradicação da Pobreza · 20 Perguntas + Libras Responsivo</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #2a0a0a;
+            background-image: radial-gradient(circle at 15% 30%, rgba(160, 35, 35, 0.2) 0%, #1f0505 100%);
+            color: #fef5f5;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.8rem 1.5rem;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2.2rem 1.5rem;
+            background: linear-gradient(135deg, #5e1212 0%, #871e1e 100%);
+            border-radius: 2rem;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 90, 90, 0.3);
+        }
+
+        .badge-ods {
+            background: #b32b2b;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff4f4, #ffc5c5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto;
+            color: #ffdddd;
+        }
+
+        /* Grid cards informativos */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(35, 12, 12, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            border: 1px solid #a33a3a;
+            transition: transform 0.25s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #e06a6a;
+            background: rgba(55, 20, 20, 0.85);
+        }
+
+        .card i {
+            font-size: 2.4rem;
+            color: #f07c7c;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #eedada;
+            font-size: 0.95rem;
+        }
+
+        /* Quiz wrapper */
+        .quiz-wrapper {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2rem 1.8rem;
+            margin: 1rem 0 1.5rem;
+            border: 1px solid rgba(200, 65, 65, 0.6);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-header h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-header h2 i {
+            color: #ff8a7a;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px dashed #bd4b4b;
+        }
+
+        .question-counter, .score {
+            background: #881f1f;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .score {
+            background: #2f1313;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+            background: rgba(0,0,0,0.2);
+            padding: 0.5rem 0;
+            border-radius: 1rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-btn {
+            background: #2c1414e6;
+            border: 1.5px solid #a13e3e;
+            border-radius: 60px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #fef0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .option-prefix {
+            font-weight: 800;
+            background: #6e2525;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #993434;
+            border-color: #ff8c8c;
+            transform: scale(1.01);
+        }
+
+        .option-btn.correct-feedback {
+            background: #21682f;
+            border-color: #8bffa1;
+        }
+
+        .option-btn.wrong-feedback {
+            background: #8b2a2a;
+            border-color: #ffb5b5;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .feedback-area {
+            background: #201010cc;
+            border-radius: 1.5rem;
+            padding: 1rem 1.3rem;
+            margin: 1rem 0;
+            border-left: 6px solid #f09090;
+        }
+
+        .next-btn, .restart-btn {
+            background: #b82b2b;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .next-btn:hover, .restart-btn:hover {
+            background: #d14545;
+            transform: scale(0.97);
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 2rem;
+            background: #251111d9;
+            border-radius: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .final-message {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0.8rem 0;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #902f2f;
+            font-size: 0.85rem;
+            color: #ddbbbb;
+        }
+
+        /* ===== VLIBRAS TOTALMENTE RESPONSIVO PARA CELULAR - CANTO INFERIOR DIREITO ===== */
+        #vlibras-container {
+            position: fixed !important;
+            bottom: 12px !important;
+            right: 12px !important;
+            left: auto !important;
+            top: auto !important;
+            z-index: 9999 !important;
+            width: auto !important;
+            height: auto !important;
+        }
+        
+        /* Botão do VLibras responsivo - escala automática para mobile */
+        [vw] [vw-access-button] {
+            transform: scale(0.7);
+            transform-origin: bottom right;
+            transition: transform 0.2s ease;
+        }
+        
+        /* Ajuste para telas pequenas (celular) */
+        @media (max-width: 640px) {
+            [vw] [vw-access-button] {
+                transform: scale(0.55);
+            }
+            #vlibras-container {
+                bottom: 8px !important;
+                right: 8px !important;
+            }
+        }
+        
+        /* Ajuste para telas muito pequenas (ex: iPhone SE) */
+        @media (max-width: 480px) {
+            [vw] [vw-access-button] {
+                transform: scale(0.5);
+            }
+            #vlibras-container {
+                bottom: 4px !important;
+                right: 4px !important;
+            }
+        }
+        
+        /* Painel de tradução do VLibras - responsivo e bem posicionado */
+        .vw-plugin-top-wrapper {
+            position: fixed !important;
+            bottom: 70px !important;
+            right: 15px !important;
+            left: auto !important;
+            top: auto !important;
+            z-index: 9998 !important;
+            max-width: 260px;
+            width: auto;
+        }
+        
+        @media (max-width: 640px) {
+            .vw-plugin-top-wrapper {
+                bottom: 55px !important;
+                right: 10px !important;
+                max-width: 220px;
+            }
+            .vw-plugin-top-wrapper iframe {
+                max-width: 210px !important;
+                border-radius: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .vw-plugin-top-wrapper {
+                bottom: 45px !important;
+                right: 8px !important;
+                max-width: 190px;
+            }
+            .vw-plugin-top-wrapper iframe {
+                max-width: 180px !important;
+                transform: scale(0.95);
+                transform-origin: bottom right;
+            }
+        }
+        
+        /* Garante que o iframe do VLibras não quebre o layout */
+        .vw-plugin-top-wrapper iframe {
+            max-width: 250px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        [vw] {
+            position: static;
+        }
+        
+        /* Ajustes gerais para mobile */
+        @media (max-width: 640px) {
+            .container { padding: 1rem; }
+            .hero h1 { font-size: 1.8rem; }
+            .question-text { font-size: 1.2rem; }
+            .option-btn { padding: 0.75rem 1rem; font-size: 0.9rem; }
+            .quiz-wrapper { padding: 1.2rem; }
+            .hero p { font-size: 1rem; }
+            .card h3 { font-size: 1.3rem; }
+            .quiz-header h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <div class="badge-ods">
+            <i class="fas fa-hand-holding-heart"></i> ODS 1 · ERADICAÇÃO DA POBREZA
+        </div>
+        <h1>Pobreza zero é possível</h1>
+        <p>Acabar com a pobreza em todas as suas formas, em todo lugar. Proteção social, igualdade de oportunidades e ações globais urgentes para transformar vidas.</p>
+    </div>
+
+    <div class="info-grid">
+        <div class="card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Realidade mundial</h3>
+            <p>Cerca de 700 milhões de pessoas vivem em extrema pobreza (menos de US$ 2,15/dia). A fome, falta de moradia e exclusão social agravam o ciclo.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-bullseye"></i>
+            <h3>Metas ODS 1</h3>
+            <p>Erradicar pobreza extrema até 2030, garantir proteção social, acesso igualitário a recursos, serviços básicos e resiliência a desastres.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-hands-helping"></i>
+            <h3>Faça a diferença</h3>
+            <p>Apoie políticas inclusivas, consumo consciente, voluntariado e cobre governos. Pequenas atitudes fortalecem a luta contra a desigualdade.</p>
+        </div>
+    </div>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <h2><i class="fas fa-question-circle"></i> Quiz · Desafio ODS 1 (20 perguntas)</h2>
+            <p>Teste seu conhecimento sobre erradicação da pobreza e inspire-se!</p>
+        </div>
+        <div id="rootQuiz"></div>
+    </div>
+
+    <footer>
+        <i class="fas fa-globe-americas"></i> Objetivo de Desenvolvimento Sustentável 1 · Dados ONU & Banco Mundial · 
+        <i class="fas fa-heart" style="color:#ff9f9f;"></i> Juntos pela dignidade humana · <i class="fas fa-sign-language"></i> Libras adaptado para celular
+    </footer>
+</div>
+
+<!-- VLIBRAS - GOVERNO FEDERAL (acessibilidade em Libras) - POSICIONADO NO CANTO INFERIOR DIREITO E RESPONSIVO -->
+<div vw class="enabled" id="vlibras-container">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+<script>
+    // ============================================================
+    // QUIZ COM 20 PERGUNTAS SOBRE ODS 1 (ERRADICAÇÃO DA POBREZA)
+    // ============================================================
+    const QUIZ_DATA = [
+        { text: "Qual é a principal meta da ODS 1 estabelecida pela ONU para 2030?", options: ["Diminuir a pobreza em 50%", "Erradicar a pobreza extrema em todo o mundo", "Garantir moradia apenas para pessoas em situação de rua", "Aumentar o PIB dos países pobres"], correct: 1, explanation: "A meta central da ODS 1 é acabar com a pobreza extrema (pessoas vivendo com menos de US$ 2,15 por dia) até 2030." },
+        { text: "O conceito de 'pobreza multidimensional' inclui, além da renda:", options: ["Somente falta de alimentação", "Privações em saúde, educação, água potável e saneamento", "Apenas desemprego", "Exclusão digital"], correct: 1, explanation: "Pobreza multidimensional considera saúde, educação e padrão de vida como água, saneamento e moradia." },
+        { text: "Quantas pessoas aproximadamente vivem em pobreza extrema no mundo?", options: ["50 milhões", "700 milhões", "1,5 bilhão", "2,3 bilhões"], correct: 1, explanation: "Segundo o Banco Mundial, cerca de 700 milhões vivem com menos de US$ 2,15/dia." },
+        { text: "Qual região do mundo concentra a maior taxa de pobreza extrema?", options: ["América Latina", "África Subsaariana", "Sul da Ásia", "Europa Oriental"], correct: 1, explanation: "África Subsaariana tem mais de 35% da população em pobreza extrema." },
+        { text: "O que significa 'proteção social' no contexto da erradicação da pobreza?", options: ["Apenas seguro-desemprego", "Políticas de renda mínima, saúde, previdência e auxílios", "Doações internacionais", "Criação de asilos"], correct: 1, explanation: "Proteção social abrange transferência de renda, seguridade social e saúde universal." },
+        { text: "Qual destes NÃO é um indicador direto da ODS 1?", options: ["Proteção social", "Mortalidade infantil por desnutrição", "Pessoas abaixo da linha da pobreza", "Emissões de CO₂"], correct: 3, explanation: "Emissões de CO₂ pertencem à ODS 13 (ação climática)." },
+        { text: "A ODS 1 está diretamente ligada a qual outro ODS para redução da fome?", options: ["ODS 2 (Fome Zero)", "ODS 5 (Igualdade de Gênero)", "ODS 9 (Inovação)", "ODS 14 (Vida na Água)"], correct: 0, explanation: "ODS 1 e ODS 2 caminham juntos: erradicar pobreza e fome são interdependentes." },
+        { text: "Qual porcentagem da população mundial vive com menos de US$ 3,20 por dia (pobreza moderada)?", options: ["Cerca de 10%", "Mais de 25%", "Aproximadamente 50%", "Menos de 5%"], correct: 1, explanation: "Cerca de 1,8 bilhão de pessoas vivem com menos de US$ 3,20/dia, representando mais de 25% da população global." },
+        { text: "Qual programa brasileiro é referência mundial em proteção social e combate à pobreza?", options: ["Bolsa Família", "Minha Casa Minha Vida", "FIES", "SUS"], correct: 0, explanation: "Bolsa Família (hoje Auxílio Brasil) é reconhecido pela ONU por reduzir pobreza e desigualdade." },
+        { text: "A pobreza extrema é definida pelo Banco Mundial como viver com menos de:", options: ["US$ 1,00/dia", "US$ 2,15/dia", "US$ 5,50/dia", "US$ 10,00/dia"], correct: 1, explanation: "A linha internacional de pobreza extrema foi atualizada para US$ 2,15 (PPC 2017)." },
+        { text: "Qual é um dos principais fatores que perpetuam a pobreza?", options: ["Falta de acesso à educação de qualidade", "Excesso de tecnologia", "Alta renda familiar", "Moradia em áreas nobres"], correct: 0, explanation: "Educação de qualidade quebra o ciclo intergeracional da pobreza." },
+        { text: "Qual documento da ONU define os ODS incluindo a ODS 1?", options: ["Declaração Universal", "Agenda 2030", "Protocolo de Kyoto", "Acordo de Paris"], correct: 1, explanation: "A Agenda 2030 para o Desenvolvimento Sustentável contém os 17 ODS." },
+        { text: "Quantos países assumiram compromisso com a Agenda 2030?", options: ["93 países", "193 países", "150 países", "50 países"], correct: 1, explanation: "Todos os 193 Estados-membros da ONU adotaram a Agenda 2030." },
+        { text: "Pessoas em situação de rua são um exemplo de:", options: ["Pobreza multidimensional", "Riqueza extrema", "Classe média", "Empreendedorismo"], correct: 0, explanation: "Enfrentam privações em moradia, saúde, alimentação e dignidade." },
+        { text: "Qual taxa diminuiu globalmente desde 2000 graças aos esforços contra a pobreza?", options: ["Taxa de pobreza extrema", "Taxa de alfabetização", "Taxa de mortalidade infantil", "Todas as anteriores"], correct: 2, explanation: "A pobreza extrema caiu, mas a pandemia e crises recentes aumentaram retrocessos." },
+        { text: "Qual é um dos desafios para erradicar a pobreza até 2030?", options: ["Desigualdade crescente", "Mudanças climáticas", "Conflitos armados", "Todas as opções"], correct: 3, explanation: "Desigualdade, clima e guerras dificultam o progresso da ODS 1." },
+        { text: "Qual fundo da ONU atua diretamente no combate à pobreza?", options: ["PNUD (Programa das Nações Unidas para o Desenvolvimento)", "FMI", "Banco Mundial", "OMS"], correct: 0, explanation: "PNUD lidera ações para erradicação da pobreza e redução das desigualdades." },
+        { text: "A pobreza afeta desproporcionalmente qual grupo?", options: ["Homens adultos", "Mulheres e crianças", "Idosos ricos", "Jovens de classe alta"], correct: 1, explanation: "Mulheres e crianças são mais vulneráveis à pobreza extrema e falta de recursos." },
+        { text: "O acesso a saneamento básico está relacionado à ODS 1 porque:", options: ["Previene doenças e reduz custos com saúde", "Apenas estética urbana", "Não tem relação", "Aumenta pobreza"], correct: 0, explanation: "Saneamento reduz doenças, melhora qualidade de vida e quebra ciclo da pobreza." },
+        { text: "Qual é uma ação individual para contribuir com a ODS 1?", options: ["Consumo consciente e apoio a negócios locais", "Ignorar a desigualdade", "Acumular riquezas", "Não se envolver"], correct: 0, explanation: "Consumo ético e apoio a economias locais geram empregos e reduzem pobreza." }
+    ];
+
+    let currentQ = 0;
+    let userScore = 0;
+    let quizEnded = false;
+    let answerLock = false;
+    let chosenOptionIdx = null;
+    const quizContainer = document.getElementById("rootQuiz");
+
+    function safeText(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderQuiz() {
+        if (quizEnded) {
+            renderFinalResult();
+            return;
+        }
+        const q = QUIZ_DATA[currentQ];
+        const total = QUIZ_DATA.length;
+        const answered = answerLock;
+        let html = `
+            <div class="quiz-stats">
+                <div class="question-counter"><i class="fas fa-layer-group"></i> Questão ${currentQ+1}/${total}</div>
+                <div class="score"><i class="fas fa-medal"></i> Acertos: ${userScore}</div>
+            </div>
+            <div class="question-text">${safeText(q.text)}</div>
+            <div class="options-list" id="optionsDynamicList">
+        `;
+        q.options.forEach((opt, idx) => {
+            let addClass = "";
+            let disabled = "";
+            let rightIcon = "";
+            const isSelected = (answered && idx === chosenOptionIdx);
+            const isCorrectAns = (idx === q.correct);
+            if (answered) {
+                disabled = "disabled";
+                if (isSelected) {
+                    if (idx === q.correct) {
+                        addClass = "correct-feedback";
+                        rightIcon = '<i class="fas fa-check-circle" style="margin-left:auto; color:#aeffae;"></i>';
+                    } else {
+                        addClass = "wrong-feedback";
+                        rightIcon = '<i class="fas fa-times-circle" style="margin-left:auto; color:#ffbcbc;"></i>';
+                    }
+                } else if (isCorrectAns) {
+                    addClass = "correct-feedback";
+                    rightIcon = '<i class="fas fa-check-circle" style="margin-left:auto; color:#aeffae;"></i>';
+                }
+            }
+            const prefix = String.fromCharCode(65 + idx);
+            html += `<button class="option-btn ${addClass}" data-opt-index="${idx}" ${disabled}><span class="option-prefix">${prefix}</span><span style="flex:1;">${safeText(opt)}</span>${rightIcon}</button>`;
+        });
+        html += `</div>`;
+        if (answered) {
+            const userCorrect = (chosenOptionIdx === q.correct);
+            const feedbackMsg = userCorrect ? "✅ Correto! " : "❌ Incorreto. ";
+            html += `<div class="feedback-area"><i class="fas fa-info-circle"></i> <strong>${feedbackMsg}</strong> ${safeText(q.explanation)}<br><span style="font-size:0.85rem;"><i class="fas fa-check-double"></i> Resposta correta: ${safeText(q.options[q.correct])}</span></div>`;
+        }
+        if (answered) {
+            const isLast = (currentQ + 1 === total);
+            const btnText = isLast ? "Finalizar Quiz <i class='fas fa-flag-checkered'></i>" : "Próxima pergunta <i class='fas fa-arrow-right'></i>";
+            html += `<div class="quiz-footer"><button class="next-btn" id="nextFinishBtn">${btnText}</button></div>`;
+        } else {
+            html += `<div class="quiz-footer"><span style="background:#2c1313; padding:0.4rem 1.2rem; border-radius:40px;"><i class="fas fa-hand-peace"></i> Selecione uma opção</span></div>`;
+        }
+        quizContainer.innerHTML = html;
+        if (!answered) {
+            const opts = document.querySelectorAll('.option-btn');
+            opts.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (answerLock) return;
+                    const idxVal = parseInt(btn.getAttribute('data-opt-index'));
+                    if (!isNaN(idxVal)) handleAnswer(idxVal);
+                });
+            });
+        } else {
+            const nextBtn = document.getElementById('nextFinishBtn');
+            if (nextBtn) nextBtn.addEventListener('click', () => proceedNext());
+        }
+    }
+
+    function handleAnswer(selected) {
+        if (answerLock) return;
+        const current = QUIZ_DATA[currentQ];
+        const correct = (selected === current.correct);
+        answerLock = true;
+        chosenOptionIdx = selected;
+        if (correct) userScore++;
+        renderQuiz();
+    }
+
+    function proceedNext() {
+        if (!answerLock) return;
+        if (currentQ + 1 === QUIZ_DATA.length) {
+            quizEnded = true;
+            renderQuiz();
+        } else {
+            currentQ++;
+            answerLock = false;
+            chosenOptionIdx = null;
+            renderQuiz();
+        }
+    }
+
+    function renderFinalResult() {
+        const total = QUIZ_DATA.length;
+        const percent = Math.round((userScore / total) * 100);
+        let msg = "";
+        let icon = "fa-star";
+        if (percent === 100) msg = "Perfeito! Você domina completamente a ODS 1! 🌍✨";
+        else if (percent >= 75) msg = "Excelente! Você tem ótimo conhecimento sobre erradicação da pobreza! 📖💪";
+        else if (percent >= 50) msg = "Bom trabalho! Continue aprendendo para ajudar a construir um mundo sem pobreza. 🧠❤️";
+        else msg = "Que tal estudar mais sobre a ODS 1? Refaça o quiz e fortaleça seu conhecimento! 🌱";
+        
+        const finalHtml = `
+            <div class="result-card">
+                <i class="fas ${icon}" style="font-size: 3rem; color: #ffb7b7;"></i>
+                <div class="final-message">Quiz Concluído!</div>
+                <div style="font-size: 2.5rem; font-weight: 800;">${userScore} / ${total}</div>
+                <div style="background: #982f2f; display: inline-block; padding: 0.3rem 1.3rem; border-radius: 60px;">${percent}% de acertos</div>
+                <p style="margin: 1rem auto; max-width: 350px;">${msg}</p>
+                <button class="restart-btn" id="restartQuizBtn"><i class="fas fa-sync-alt"></i> Refazer Quiz</button>
+            </div>
+        `;
+        quizContainer.innerHTML = finalHtml;
+        const restart = document.getElementById('restartQuizBtn');
+        if (restart) restart.addEventListener('click', () => resetQuiz());
+    }
+
+    function resetQuiz() {
+        currentQ = 0;
+        userScore = 0;
+        quizEnded = false;
+        answerLock = false;
+        chosenOptionIdx = null;
+        renderQuiz();
+    }
+
+    // Inicializa o quiz
+    renderQuiz();
+</script>
+</body>
+</html>
